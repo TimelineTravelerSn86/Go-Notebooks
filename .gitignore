@@ -1,0 +1,7 @@
+.direnv/
+.envrc.local
+bin/
+dist/
+*.test
+*.out
+coverage.out
