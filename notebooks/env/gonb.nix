@@ -1,5 +1,5 @@
 # GoNB, the Go kernel for Jupyter. nixpkgs doesn't package it, so it is pinned here.
-{ lib, buildGoModule, fetchFromGitHub }:
+{ lib, buildGoModule, fetchFromGitHub, bash }:
 
 buildGoModule rec {
   pname = "gonb";
@@ -13,6 +13,12 @@ buildGoModule rec {
   };
 
   vendorHash = "sha256-65vqgNiMp2D6BmiX6XPCseAMQhA+OtrYf8tojTpgvNY=";
+
+  # GoNB runs `!` lines with /bin/bash, which NixOS doesn't have.
+  postPatch = ''
+    substituteInPlace internal/specialcmd/specialcmd.go \
+      --replace-fail '"/bin/bash"' '"${bash}/bin/bash"'
+  '';
 
   subPackages = [ "." ];
   # Upstream tests drive a live Jupyter server.
