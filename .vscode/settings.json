@@ -1,0 +1,13 @@
+{
+  "jupyter.completionTriggerCharacters": { "go": ["."] },
+  "customLocalFormatters.formatters": [
+    { "command": "gonbfmt", "languages": ["go"] }
+  ],
+  "notebook.formatOnSave.enabled": true,
+  "[go]": {
+    "editor.defaultFormatter": "jkillian.custom-local-formatters",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": { "source.organizeImports": "explicit" }
+  },
+  "go.toolsManagement.autoUpdate": false
+}
