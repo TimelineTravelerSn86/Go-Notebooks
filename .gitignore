@@ -5,4 +5,5 @@ dist/
 *.test
 *.out
 coverage.out
-.ipync_checkpoints
+.ipynb_checkpoints/
+.vscode/
