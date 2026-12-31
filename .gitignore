@@ -6,4 +6,4 @@ dist/
 *.out
 coverage.out
 .ipynb_checkpoints/
-.vscode/
+.vscode
